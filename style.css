@@ -1,0 +1,397 @@
+/* ============================================================
+   Цитатник — печатный, редакторский стиль.
+   Бумага, серифы, тонкие линейки. Без карточек и скруглений.
+   ============================================================ */
+
+/* ================= ПАЛИТРА ================= */
+:root {
+  --font-quote: Georgia, 'Iowan Old Style', 'Times New Roman', serif;
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Тёплая бумага */
+html[data-theme='light'] {
+  --bg: #f6f3ec;
+  --bg-deep: #efeade;
+  --ink: #1c1a16;
+  --dim: #776f5f;
+  --line: #d5cebe;
+  --line-strong: #1c1a16;
+  --accent: #a03123;
+}
+
+/* Ночная бумага */
+html[data-theme='dark'] {
+  --bg: #16140f;
+  --bg-deep: #1d1a14;
+  --ink: #e6e0d2;
+  --dim: #8f8878;
+  --line: #33302a;
+  --line-strong: #e6e0d2;
+  --accent: #cf6a4f;
+}
+
+/* ================= БАЗА ================= */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  transition: background .25s, color .25s;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+::selection { background: var(--accent); color: var(--bg); }
+
+/* ================= МАСТХЕД ================= */
+.masthead { text-align: center; }
+
+.masthead-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.masthead-note { display: none; }
+@media (min-width: 560px) { .masthead-note { display: inline; } }
+
+.masthead-title {
+  font-family: var(--font-quote);
+  font-weight: 400;
+  font-size: clamp(44px, 9vw, 64px);
+  line-height: 1.05;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin: 28px 0 0;
+}
+
+.tagline {
+  margin: 8px 0 24px;
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* двойная газетная линейка под шапкой */
+.masthead::after {
+  content: '';
+  display: block;
+  border-top: 3px solid var(--line-strong);
+  border-bottom: 1px solid var(--line-strong);
+  height: 5px;
+}
+
+/* ================= ПАНЕЛЬ: ФИЛЬТРЫ + ПОИСК ================= */
+.panel {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 10px;
+  row-gap: 14px;
+  font-family: var(--font-ui);
+  font-size: 13px;
+}
+
+.sep { color: var(--line); }
+
+.filter {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--dim);
+  cursor: pointer;
+  letter-spacing: .04em;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 1px;
+}
+
+.filter:hover { color: var(--ink); }
+
+.filter.active {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 2px solid var(--accent);
+}
+
+.filter .count {
+  font-size: 11px;
+  color: var(--dim);
+  margin-left: 3px;
+  vertical-align: super;
+}
+
+.search {
+  flex: 1;
+  min-width: 180px;
+  max-width: 260px;
+  margin-left: auto;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  color: var(--ink);
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+  outline: none;
+  border-radius: 0;
+}
+
+.search:focus { border-bottom-color: var(--ink); }
+.search::placeholder { color: var(--dim); }
+
+.counter {
+  margin: 16px 0 0;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+/* ================= ЛЕНТА ЗАПИСЕЙ ================= */
+.feed { margin-top: 6px; }
+
+.entry {
+  padding: 30px 0 26px;
+  border-bottom: 1px solid var(--line);
+}
+
+.entry-no {
+  margin: 0 0 10px;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.entry-no:hover { text-decoration: underline; }
+
+/* Подсветка записи при переходе по постоянной ссылке */
+.entry--flash {
+  animation: entryFlash 2.4s ease-out;
+}
+
+@keyframes entryFlash {
+  0%, 40% { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  100% { background: transparent; }
+}
+
+/* Заметка редактора */
+.quote-note {
+  margin: 14px 0 0;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+/* Иллюстрация в записи */
+.entry-image {
+  margin: 0 0 18px;
+}
+
+.entry-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line-strong);
+}
+
+.entry-image figcaption {
+  margin-top: 7px;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.quote-text {
+  font-family: var(--font-quote);
+  font-size: 21px;
+  line-height: 1.45;
+  margin: 0;
+  white-space: pre-line; /* сохраняет переносы строк (стихи) */
+}
+
+.quote-translation {
+  margin: 8px 0 0;
+  font-family: var(--font-ui);
+  font-size: 13px;
+  font-style: italic;
+  color: var(--dim);
+}
+
+.quote-text::before { content: '«'; }
+.quote-text::after { content: '»'; }
+
+.entry-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+}
+
+.quote-author {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.entry-side {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-size: 12px;
+}
+
+.quote-tags { display: inline; }
+
+.tag {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  color: var(--dim);
+  cursor: pointer;
+  border-bottom: 1px dotted var(--dim);
+  padding-bottom: 1px;
+}
+
+.tag:hover { color: var(--accent); border-bottom-color: var(--accent); border-bottom-style: solid; }
+
+.more-wrap { text-align: center; padding: 26px 0 6px; }
+
+.empty {
+  text-align: center;
+  color: var(--dim);
+  padding: 60px 0;
+  font-family: var(--font-quote);
+  font-size: 18px;
+}
+
+/* ================= ТЕКСТОВЫЕ КНОПКИ ================= */
+.linklike {
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1px;
+}
+
+.linklike:hover { color: var(--ink); border-bottom-color: var(--ink); }
+
+button:focus-visible,
+.search:focus-visible { outline: 1px dashed var(--accent); outline-offset: 3px; }
+
+/* ================= ОВЕРЛЕЙ: ЛИСТ ================= */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 100;
+}
+
+/* display: flex выше перебивает атрибут hidden — возвращаем ему силу */
+.overlay[hidden] { display: none; }
+.toast[hidden] { display: none; }
+
+.sheet {
+  max-width: 540px;
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  outline: 1px solid var(--line);
+  outline-offset: 4px;
+  padding: 40px 36px 30px;
+  text-align: center;
+}
+
+.sheet-label {
+  margin: 0 0 20px;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sheet .quote-text { font-size: 25px; }
+.sheet .quote-author { margin-top: 18px; }
+
+.sheet-actions {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+
+/* ================= ФУТЕР ================= */
+.site-footer {
+  margin-top: 44px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-strong);
+  color: var(--dim);
+  font-size: 10.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+@media (max-width: 540px) {
+  .wrap { padding: 28px 18px 56px; }
+  .quote-text { font-size: 19px; }
+  .sheet { padding: 30px 22px 24px; }
+  .search { max-width: none; }
+}
